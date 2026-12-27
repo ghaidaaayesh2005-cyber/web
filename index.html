@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نُخبة البُن | محمصة قهوة مختصة</title>
+    <style>
+        /* === الإعدادات العامة والألوان === */
+        :root {
+            --bg-dark: #0f0b09;
+            --card-bg: #1c1512;
+            --gold: #d4a373;
+            --gold-bright: #faedcd;
+            --cream: #f5ebe0;
+            --text-muted: #b0a398;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === شريط التنقل (Navbar) === */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 11, 9, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* === القسم الرئيسي (Hero Section) مع حركات === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 8% 50px;
+            background: radial-gradient(circle at 20% 50%, #2c1e16 0%, var(--bg-dark) 60%);
+        }
+
+        .hero-text {
+            max-width: 550px;
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: var(--gold-bright);
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--gold);
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* زر متوهج يتحرك */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, #c68b59, var(--gold));
+            color: #0f0b09;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 163, 115, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 6px 30px rgba(212, 163, 115, 0.7);
+        }
+
+        /* الكوب المتحرك مع البخار */
+        .hero-visual {
+            position: relative;
+            text-align: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .coffee-cup {
+            font-size: 12rem;
+            filter: drop-shadow(0 20px 30px rgba(212, 163, 115, 0.3));
+            user-select: none;
+        }
+
+        .steam {
+            font-size: 3rem;
+            color: rgba(250, 237, 205, 0.6);
+            letter-spacing: 10px;
+            animation: steamRise 2.5s infinite ease-in-out;
+        }
+
+        /* === شريط إعلاني متحرك (Marquee) === */
+        .ticker {
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 12px 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: scrollLeft 18s linear infinite;
+        }
+
+        /* === الأقسام العامة === */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            color: var(--gold);
+            margin-bottom: 50px;
+        }
+
+        /* === بطاقات المنتجات (Cards) === */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 163, 115, 0.15);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--gold-bright);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        /* === الجدول (Table) === */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.1);
+        }
+
+        th {
+            background: rgba(212, 163, 115, 0.2);
+            color: var(--gold-bright);
+            font-size: 1.1rem;
+        }
+
+        tr:hover {
+            background: rgba(212, 163, 115, 0.05);
+        }
+
+        /* === نموذج الطلب (Form) === */
+        .order-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 163, 115, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold-bright);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            background: var(--bg-dark);
+            color: var(--cream);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        /* === الأسئلة الشائعة (Details & Summary) === */
+        .faq details {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 163, 115, 0.15);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .faq details:hover {
+            border-color: var(--gold);
+        }
+
+        .faq summary {
+            font-weight: bold;
+            color: var(--gold-bright);
+            font-size: 1.1rem;
+        }
+
+        .faq p {
+            margin-top: 10px;
+            color: var(--text-muted);
+        }
+
+        /* === التذييل (Footer) === */
+        footer {
+            background: #080605;
+            text-align: center;
+            padding: 30px 8%;
+            border-top: 1px solid rgba(212, 163, 115, 0.2);
+            color: var(--text-muted);
+        }
+
+        /* === تعريف التحركات (Keyframes Animations) === */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes steamRise {
+            0% { opacity: 0.2; transform: translateY(10px) scale(0.9); }
+            50% { opacity: 0.8; transform: translateY(-10px) scale(1.1); }
+            100% { opacity: 0.1; transform: translateY(-25px) scale(1.2); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. الشريط العلوي -->
+    <header>
+        <div class="logo">☕ غيداء زوط</div>
+        <nav>
+            <a href="#hero">الرئيسية</a>
+            <a href="#menu">المحاصيل</a>
+            <a href="#compare">المقارنة</a>
+            <a href="#order">اطلب الآن</a>
+            <a href="#faq">الأسئلة</a>
+        </nav>
+    </header>
+
+    <!-- 2. واجهة الإعلان الرئيسية -->
+    <section class="hero" id="hero">
+        <div class="hero-text">
+            <h1>كل رشفة تحكي<br>قصة <span>تحميص فاخر</span></h1>
+            <p>أجود حبوب القهوة المختصة منتقاة بعناية من مزارع إثيوبيا، كولومبيا، والبرازيل، ومحمصة طازجة لتصل إليك بأعلى جودة.</p>
+            <a href="#order" class="btn">اطلب محصولك الآن</a>
+        </div>
+        <div class="hero-visual">
+            <div class="steam">~ ~ ~</div>
+            <div class="coffee-cup">☕</div>
+        </div>
+    </section>
+
+    <!-- 3. شريط إعلاني متحرك -->
+    <div class="ticker">
+        <div class="ticker-content">
+            ✨ خصم 20% على أول طلب باستخدام كود: COFFEE20 &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; توصيل سريع ومجاني للطلبات فوق 150 ريال &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; تحميص أسبوعي طازج ✨
+        </div>
+    </div>
+
+    <!-- 4. قائمة المحاصيل (Cards) -->
+    <section id="menu">
+        <h2 class="section-title">محاصيلنا المميزة</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <div class="card-icon">🇪🇹</div>
+                <h3>إثيوبيا ييرغاتشيف</h3>
+                <p>إيحاءات الياسمين، الخوخ، والحمضيات اللطيفة. مثالية للتقطير (V60).</p>
+                <div class="price">65 ريال</div>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🇨🇴</div>
+                <h3>كولومبيا سوبريمو</h3>
+                <p>إيحاءات الكراميل، الشوكولاتة الداكنة، والتوت الأحمر. متوازنة ومغرية.</p>
+                <div class="price">58 ريال</div>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🇧🇷</div>
+                <h3>البرازيل سانتوس</h3>
+                <p>إيحاءات المكسرات المحمصة، الكاكاو، وقوام كريمي ثقيل. رائعة للإسبريسو.</p>
+                <div class="price">49 ريال</div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 5. جدول مقارنة المحاصيل -->
+    <section id="compare">
+        <h2 class="section-title">مقارنة سريعة بين المحاصيل</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>المحصول</th>
+                    <th>المعالجة</th>
+                    <th>الارتفاع</th>
+                    <th>الوزن</th>
+                    <th>طريقة التحضير المقترحة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>إثيوبيا ييرغاتشيف</td>
+                    <td>مغسولة</td>
+                    <td>2000 متر</td>
+                    <td>250 جرام</td>
+                    <td>V60 / كيمكس</td>
+                </tr>
+                <tr>
+                    <td>كولومبيا سوبريمو</td>
+                    <td>عسلية</td>
+                    <td>1800 متر</td>
+                    <td>250 جرام</td>
+                    <td>إسبريسو / مقطرة</td>
+                </tr>
+                <tr>
+                    <td>البرازيل سانتوس</td>
+                    <td>مجففة</td>
+                    <td>1200 متر</td>
+                    <td>250 جرام</td>
+                    <td>إسبريسو / مشروبات حليب</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 6. نموذج الطلب (Form) -->
+    <section id="order">
+        <h2 class="section-title">اطلب قهوتك الآن</h2>
+        <form class="order-form" action="#" method="POST">
+            <div class="form-group">
+                <label for="name">الاسم الكامل</label>
+                <input type="text" id="name" placeholder="مثال: سارة أحمد" required>
+            </div>
+
+            <div class="form-group">
+                <label for="coffee-type">اختر المحصول</label>
+                <select id="coffee-type">
+                    <option>إثيوبيا ييرغاتشيف - 65 ريال</option>
+                    <option>كولومبيا سوبريمو - 58 ريال</option>
+                    <option>البرازيل سانتوس - 49 ريال</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="grind">درجة الطحن</label>
+                <select id="grind">
+                    <option>حبوب كاملة</option>
+                    <option>طحن خشن (V60 / كيمكس)</option>
+                    <option>طحن ناعم (إسبريسو)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">ملاحظات التوصيل</label>
+                <textarea id="notes" rows="3" placeholder="اكتب عنوانك أو أي ملاحظة إضافية..."></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">تأكيد الطلب</button>
+        </form>
+    </section>
+
+    <!-- 7. الأسئلة الشائعة -->
+    <section id="faq" class="faq">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <details>
+            <summary>هل التحميص طازج؟</summary>
+            <p>نعم، نحمص القهوة أسبوعياً ونشحنها لك بعد التحميص مباشرة مع صمام حفظ النكهة.</p>
+        </details>
+        <details>
+            <summary>كم يستغرق التوصيل؟</summary>
+            <p>داخل المدينة خلال 24 ساعة، ولباقي المدن من 2 إلى 4 أيام عمل.</p>
+        </details>
+    </section>
+
+    <!-- 8. التذييل -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 محمصة نُخبة البُن للقهوة المختصة</p>
+    </footer>
+
+</body>
+</html>
